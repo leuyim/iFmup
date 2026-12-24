@@ -1,6 +1,8 @@
 <p align="center">
   <a href="https://github.com/leuyim/iFmup/actions/workflows/test.yml"><img src="https://github.com/leuyim/iFmup/actions/workflows/test.yml/badge.svg" alt="CI Tests"></a>
-  <a href="https://github.com/leuyim/iFmup/releases/tag/v4.0.0"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Último Release"></a>
+  <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/v/leuyim/ifmup?color=f28d1a&logo=packagist&logoColor=white" alt="Packagist Version"></a>
+  <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/dt/leuyim/ifmup?color=0ea5e9" alt="Packagist Downloads"></a>
+  <a href="https://github.com/leuyim/iFmup/releases/latest"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Último Release"></a>
   <img src="https://img.shields.io/badge/PHP-7.4%20--%208.4-777BB4?logo=php&logoColor=white" alt="PHP 7.4 - 8.4">
   <img src="https://img.shields.io/badge/TinyMCE-7%2B-2276D2" alt="TinyMCE 7+">
   <img src="https://img.shields.io/badge/OWASP%20Top%2010-Hardened-16a34a" alt="OWASP Top 10 Hardened">
@@ -8,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-# iFmup v4.0.0 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
+# iFmup v4.0.1 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
 
 *[English documentation](README.md) · Documentación en Español*
 
@@ -51,7 +53,7 @@ composer require leuyim/ifmup
 ```
 
 ### Opción B — Descarga directa
-Descarga `iFmup-v4.0.0.zip` desde [Releases](https://github.com/leuyim/iFmup/releases/tag/v4.0.0) y extrae la carpeta `ifmup/` dentro de `tinymce/plugins/`.
+Descarga el ZIP de la última versión desde [Releases](https://github.com/leuyim/iFmup/releases/latest) y extrae la carpeta `ifmup/` dentro de `tinymce/plugins/`.
 
 1. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:
    ```bash

@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a bug, security concern (non-sensitive), or integration issue in iFmup
+labels: [ "bug" ]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: php_version
+    attributes:
+      label: PHP & TinyMCE Version
+      placeholder: "e.g. PHP 8.3, TinyMCE 7.9.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Integration Mode
+      options:
+        - Standalone (auto)
+        - Dim Works Kernel (DWK)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open iFmup modal...
+        2. Upload file...
+    validations:
+      required: true

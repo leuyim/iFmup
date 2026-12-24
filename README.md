@@ -1,6 +1,8 @@
 <p align="center">
   <a href="https://github.com/leuyim/iFmup/actions/workflows/test.yml"><img src="https://github.com/leuyim/iFmup/actions/workflows/test.yml/badge.svg" alt="CI Tests"></a>
-  <a href="https://github.com/leuyim/iFmup/releases/tag/v4.0.0"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Latest Release"></a>
+  <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/v/leuyim/ifmup?color=f28d1a&logo=packagist&logoColor=white" alt="Packagist Version"></a>
+  <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/dt/leuyim/ifmup?color=0ea5e9" alt="Packagist Downloads"></a>
+  <a href="https://github.com/leuyim/iFmup/releases/latest"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Latest Release"></a>
   <img src="https://img.shields.io/badge/PHP-7.4%20--%208.4-777BB4?logo=php&logoColor=white" alt="PHP 7.4 - 8.4">
   <img src="https://img.shields.io/badge/TinyMCE-7%2B-2276D2" alt="TinyMCE 7+">
   <img src="https://img.shields.io/badge/OWASP%20Top%2010-Hardened-16a34a" alt="OWASP Top 10 Hardened">
@@ -8,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License"></a>
 </p>
 
-# iFmup v4.0.0 — File Manager & Chunked Media Uploader for TinyMCE 7+
+# iFmup v4.0.1 — File Manager & Chunked Media Uploader for TinyMCE 7+
 
 *English documentation · [Documentación en Español](README.es.md)*
 
@@ -56,7 +58,7 @@ composer require leuyim/ifmup
 Copy or expose `vendor/leuyim/ifmup/ifmup/` into your public TinyMCE plugins directory (e.g. `public/assets/tinymce/plugins/ifmup`).
 
 ### Option B — Direct Release Download
-Download `iFmup-v4.0.0.zip` from [GitHub Releases](https://github.com/leuyim/iFmup/releases/tag/v4.0.0) and extract the `ifmup/` folder into your TinyMCE `plugins/` directory.
+Download the latest ZIP from [GitHub Releases](https://github.com/leuyim/iFmup/releases/latest) and extract the `ifmup/` folder into your TinyMCE `plugins/` directory.
 
 ### 1. Configure `secret_key`
 Copy `ifmup/config/config.example.php` to `ifmup/config/config.php` and set a strong random key (minimum 32 characters):
