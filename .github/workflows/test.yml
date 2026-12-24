@@ -1,0 +1,39 @@
+name: iFmup Security & Smoke Tests
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php-version }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '7.4', '8.1', '8.3', '8.4' ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: pdo, pdo_sqlite, fileinfo, gd, mbstring
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: |
+          php -r 'json_decode(file_get_contents("composer.json"), true, 512, JSON_THROW_ON_ERROR);'
+          composer validate --no-check-all --strict
+
+      - name: PHP syntax lint
+        run: find ifmup examples tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Run automated security & smoke test suite
+        run: php tests/security_and_smoke_test.php

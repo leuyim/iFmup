@@ -1,3 +1,13 @@
+<p align="center">
+  <a href="https://github.com/leuyim/iFmup/actions/workflows/test.yml"><img src="https://github.com/leuyim/iFmup/actions/workflows/test.yml/badge.svg" alt="CI Tests"></a>
+  <a href="https://github.com/leuyim/iFmup/releases/tag/v4.0.0"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Último Release"></a>
+  <img src="https://img.shields.io/badge/PHP-7.4%20--%208.4-777BB4?logo=php&logoColor=white" alt="PHP 7.4 - 8.4">
+  <img src="https://img.shields.io/badge/TinyMCE-7%2B-2276D2" alt="TinyMCE 7+">
+  <img src="https://img.shields.io/badge/OWASP%20Top%2010-Hardened-16a34a" alt="OWASP Top 10 Hardened">
+  <img src="https://img.shields.io/badge/Idiomas-6%20(EN%2FES%2FPT%2FFR%2FDE%2FIT)-6366f1" alt="6 Idiomas">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licencia MIT"></a>
+</p>
+
 # iFmup v4.0.0 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
 
 *[English documentation](README.md) · Documentación en Español*
@@ -5,6 +15,18 @@
 **iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **Oliver Leuyim Angel ([Dim Works](https://dimworks.org))**.
 
 Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versión **v4.0.0** se desacopla completamente para que cualquier proyecto PHP con TinyMCE 7+ pueda usarlo de forma independiente (**Standalone**), incorporando además un **adaptador inteligente** que detecta automáticamente si está corriendo dentro de Dim Works Kernel.
+
+---
+
+## Vista Previa
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="Demostración interactiva de iFmup v4.0.0" width="900">
+</p>
+
+| Navegador y Multiselección | Subida Fragmentada y Carpetas | Resultado en TinyMCE 7 |
+| :---: | :---: | :---: |
+| ![Explorador de Galería](docs/screenshots/gallery-browser.png) | ![Carga por Bloques](docs/screenshots/chunked-upload.png) | ![TinyMCE 7](docs/screenshots/tinymce-modal.png) |
 
 ---
 
@@ -23,12 +45,28 @@ Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versi�
 
 ## Instalación rápida (Modo Standalone)
 
-1. Copia la carpeta `ifmup/` dentro de tu proyecto web (por ejemplo en `assets/tinymce/plugins/ifmup/`).
-2. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:
+### Opción A — Vía Composer
+```bash
+composer require leuyim/ifmup
+```
+
+### Opción B — Descarga directa
+Descarga `iFmup-v4.0.0.zip` desde [Releases](https://github.com/leuyim/iFmup/releases/tag/v4.0.0) y extrae la carpeta `ifmup/` dentro de `tinymce/plugins/`.
+
+1. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:
    ```bash
    php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
    ```
-3. Genera el token en tu backend con `IfmupToken::generate($usuario, $secretKey)` y cárgalo en `tinymce.init(...)` (consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php)).
+2. Genera el token en tu backend con `IfmupToken::generate($usuario, $secretKey)` y cárgalo en `tinymce.init(...)` (consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php)).
+
+---
+
+## Pruebas automatizadas
+
+```bash
+php tests/security_and_smoke_test.php
+```
+Validadas automáticamente con GitHub Actions en **PHP 7.4, 8.1, 8.3 y 8.4**.
 
 ---
 

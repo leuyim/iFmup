@@ -1,0 +1,44 @@
+{
+    "name": "leuyim/ifmup",
+    "description": "Security-hardened file manager & resumable chunked media uploader for TinyMCE 7+ (Standalone & Dim Works Kernel adapter, 6 languages, OWASP Top 10).",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://dimworks.org",
+    "keywords": [
+        "tinymce",
+        "tinymce-plugin",
+        "file-manager",
+        "media-uploader",
+        "chunked-upload",
+        "owasp",
+        "i18n",
+        "php",
+        "dimworks"
+    ],
+    "authors": [
+        {
+            "name": "Oliver Leuyim Angel",
+            "homepage": "https://dimworks.org",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "ext-pdo": "*",
+        "ext-pdo_sqlite": "*",
+        "ext-fileinfo": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "suggest": {
+        "ext-gd": "Required for server-side image resizing on upload"
+    },
+    "autoload": {
+        "classmap": [
+            "ifmup/lib/"
+        ]
+    },
+    "scripts": {
+        "test": "php tests/security_and_smoke_test.php"
+    }
+}

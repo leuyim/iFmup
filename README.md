@@ -1,10 +1,33 @@
-# iFmup v4.0.0 — Modern File Manager & Media Uploader for TinyMCE 7+
+<p align="center">
+  <a href="https://github.com/leuyim/iFmup/actions/workflows/test.yml"><img src="https://github.com/leuyim/iFmup/actions/workflows/test.yml/badge.svg" alt="CI Tests"></a>
+  <a href="https://github.com/leuyim/iFmup/releases/tag/v4.0.0"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/PHP-7.4%20--%208.4-777BB4?logo=php&logoColor=white" alt="PHP 7.4 - 8.4">
+  <img src="https://img.shields.io/badge/TinyMCE-7%2B-2276D2" alt="TinyMCE 7+">
+  <img src="https://img.shields.io/badge/OWASP%20Top%2010-Hardened-16a34a" alt="OWASP Top 10 Hardened">
+  <img src="https://img.shields.io/badge/Languages-6%20(EN%2FES%2FPT%2FFR%2FDE%2FIT)-6366f1" alt="6 Languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License"></a>
+</p>
+
+# iFmup v4.0.0 — File Manager & Chunked Media Uploader for TinyMCE 7+
 
 *English documentation · [Documentación en Español](README.es.md)*
 
-**iFmup** (File Manager & Upload) is a fast, lightweight, security-hardened file browser and chunked media uploader built for **TinyMCE 7+** by **Oliver Leuyim Angel ([Dim Works](https://dimworks.org))**.
+**iFmup** (File Manager & Upload) is a fast, lightweight, security-hardened file browser and resumable chunked media uploader built for **TinyMCE 7+** by **Oliver Leuyim Angel ([Dim Works](https://dimworks.org))**.
 
-Originally born inside Dim Works Kernel (DWK), **v4.0.0** decouples the plugin so any PHP developer can drop it into any TinyMCE 7 project in minutes—while keeping an **intelligent environment adapter** that automatically detects DWK when installed inside it.
+Originally created inside **Dim Works Kernel (DWK)**, **v4.0.0** decouples the plugin so any PHP developer can drop it into any TinyMCE 7 project in minutes—while keeping an **intelligent environment adapter** that automatically detects DWK when installed inside it.
+
+---
+
+## Visual Preview
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="iFmup v4.0.0 Interactive Demo — Drag & Drop Upload, Multi-Select Gallery & TinyMCE 7 Output" width="900">
+</p>
+
+| Media Browser & Multi-Select Gallery | Chunked Upload & Folder Manager | TinyMCE 7 Inserted Output |
+| :---: | :---: | :---: |
+| ![Gallery Browser](docs/screenshots/gallery-browser.png) | ![Chunked Upload](docs/screenshots/chunked-upload.png) | ![TinyMCE Output](docs/screenshots/tinymce-modal.png) |
+| Type filters (`All`, `Images`, `Video`, `Audio`, `Docs`), live search, lazy pagination & preview form | Resumable 5 MB chunks, Drag & Drop, optional image resize & user subfolder manager | Responsive gallery builder, inline SVG PDF cards & HTML5 video/audio players |
 
 ---
 
@@ -24,17 +47,26 @@ Originally born inside Dim Works Kernel (DWK), **v4.0.0** decouples the plugin s
 
 ---
 
-## Quick Start (Standalone Mode)
+## Installation & Quick Start (Standalone Mode)
 
-### 1. Copy the plugin folder
-Place the `ifmup/` directory inside your TinyMCE `plugins/` folder (or anywhere web-accessible, e.g. `/assets/tinymce/plugins/ifmup/`).
+### Option A — Composer (Recommended for PHP Projects)
+```bash
+composer require leuyim/ifmup
+```
+Copy or expose `vendor/leuyim/ifmup/ifmup/` into your public TinyMCE plugins directory (e.g. `public/assets/tinymce/plugins/ifmup`).
 
-### 2. Configure `secret_key`
+### Option B — Direct Release Download
+Download `iFmup-v4.0.0.zip` from [GitHub Releases](https://github.com/leuyim/iFmup/releases/tag/v4.0.0) and extract the `ifmup/` folder into your TinyMCE `plugins/` directory.
+
+### 1. Configure `secret_key`
 Copy `ifmup/config/config.example.php` to `ifmup/config/config.php` and set a strong random key (minimum 32 characters):
 
 ```php
 <?php
-define('IFMUP_INTERNAL', true); // already checked inside config loader
+if (!defined('IFMUP_INTERNAL')) {
+    http_response_code(403);
+    exit('Direct access forbidden.');
+}
 
 return [
     'integration_mode' => 'auto',
@@ -50,7 +82,7 @@ php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
 
 *(Alternatively, set `IFMUP_SECRET_KEY` as an environment variable.)*
 
-### 3. Generate a token & initialize TinyMCE 7
+### 2. Generate a token & initialize TinyMCE 7
 
 See [`examples/standalone_demo.php`](examples/standalone_demo.php) for a complete working template:
 
@@ -70,7 +102,7 @@ tinymce.init({
     plugins: 'advlist lists link image media table code ifmup',
     toolbar: 'undo redo | bold italic | link image media ifmup | code',
     external_plugins: {
-        ifmup: '/assets/ifmup/plugin.min.js'
+        ifmup: '/assets/tinymce/plugins/ifmup/plugin.min.js'
     },
     ifmup_access_token: <?= json_encode($token) ?>,
     ifmup_default_gallery: 'user', // 'user' | 'general'
@@ -92,6 +124,18 @@ tinymce.init({
 | **A05 Security Misconfiguration** | `display_errors=0` across all endpoints; strict CSP with per-request script nonces; `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`; defensive `.htaccess` written into Standalone upload directories. |
 | **A06 Outdated Components** | Removed unused jQuery CDN dependency and legacy 2013 WYSIWYG shims (FCKeditor/HTMLarea/SPAW/TinyMCE 3). |
 | **A07–A10 Auth, Integrity, Logging, SSRF** | Validated `Host` header against Host Header Injection; strict `postMessage` origin verification; sanitized security event logging via `error_log()`; zero outbound server HTTP requests. |
+
+---
+
+## Running Tests
+
+```bash
+php tests/security_and_smoke_test.php
+# or via Composer:
+composer test
+```
+
+Automated CI runs via [`.github/workflows/test.yml`](.github/workflows/test.yml) across **PHP 7.4, 8.1, 8.3, and 8.4**.
 
 ---
 
@@ -144,7 +188,7 @@ ifmup/
 
 ## Changelog
 
-- **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), PHP 7.4–8.4 support.
+- **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), Composer support, GitHub Actions CI, PHP 7.4–8.4 support.
 - **v3.2.0 (2026-07-06):** Native audio upload/player support, sidebar multi-select toggle, inline SVG document/media icons, SVG upload fix.
 - **v3.1.0 (2026-07-06):** Configurable `default_gallery` tab & `localStorage` persistence.
 - **v3.0.0 (2026-07-02):** Universal document icons & cards (Office, XML, CSV, ZIP, RAR, TXT), pasted screenshot integration.
