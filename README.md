@@ -190,7 +190,8 @@ ifmup/
 
 ## Changelog
 
-- **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), Composer support, GitHub Actions CI, PHP 7.4–8.4 support.
+- **v4.0.1 (2026-12-24):** Published stable Packagist package (`composer require leuyim/ifmup`), added `composer.json`, GitHub Actions CI matrix across PHP 7.4–8.4, animated `demo.gif` & UI screenshots, social preview banner, Packagist badges, and 100% GitHub Community Health templates.
+- **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), and PHP 7.4–8.4 support.
 - **v3.2.0 (2026-07-06):** Native audio upload/player support, sidebar multi-select toggle, inline SVG document/media icons, SVG upload fix.
 - **v3.1.0 (2026-07-06):** Configurable `default_gallery` tab & `localStorage` persistence.
 - **v3.0.0 (2026-07-02):** Universal document icons & cards (Office, XML, CSV, ZIP, RAR, TXT), pasted screenshot integration.
