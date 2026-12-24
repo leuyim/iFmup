@@ -1,0 +1,18 @@
+# iFmup
+
+# Secret configs & logs
+ifmup/config/config.php
+ifmup/debug_upload.log
+*.log
+
+# Runtime databases & user uploads
+ifmup/data/*.sqlite
+ifmup/data/*.sqlite-wal
+ifmup/data/*.sqlite-shm
+ifmup/uploads/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

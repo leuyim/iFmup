@@ -1,0 +1,37 @@
+# iFmup v4.0.0 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
+
+*[English documentation](README.md) · Documentación en Español*
+
+**iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **Oliver Leuyim Angel ([Dim Works](https://dimworks.org))**.
+
+Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versión **v4.0.0** se desacopla completamente para que cualquier proyecto PHP con TinyMCE 7+ pueda usarlo de forma independiente (**Standalone**), incorporando además un **adaptador inteligente** que detecta automáticamente si está corriendo dentro de Dim Works Kernel.
+
+---
+
+## Características principales
+
+- **Adaptador Inteligente de Entorno (`auto` | `standalone` | `dwk`)**
+  - **Modo Standalone:** Funciona en cualquier proyecto PHP 7.4–8.4 con TinyMCE 7+ configurando únicamente `config/config.php` o variables de entorno `IFMUP_*`.
+  - **Modo Dim Works Kernel:** Se activa automáticamente al detectar una instalación de DWK, conservando sus rutas (`/uploads/members`, `/uploads/mce`), su base SQLite de galería general y la compatibilidad con los tokens generados por los módulos de DWK.
+- **Multi-idioma (6 idiomas incluidos):** Español (`es`), English (`en`), Português (`pt`), Français (`fr`), Deutsch (`de`), Italiano (`it`), con selector en pantalla y detección automática.
+- **Endurecido bajo OWASP Top 10:** Autenticación HMAC-SHA256 fail-closed, protección CSRF Double Submit Cookie en todas las acciones mutantes, aislamiento de fragmentos por usuario, validación real de MIME (`finfo`) y `getimagesize()`, rechazo de payloads PHP, CSP estricta con nonces por petición y escape HTML completo.
+- **Subida por fragmentos (Chunked Upload) + Drag & Drop:** Permite subir archivos pesados de hasta 500 MB en bloques de 5 MB superando límites de `php.ini`.
+- **Multimedia y Documentos:** Imágenes (`JPG`, `PNG`, `GIF`, `WEBP`, `AVIF`) con redimensión opcional y constructor de galerías múltiples; video HTML5; audio HTML5; y tarjetas para documentos (`PDF`, `DOC/DOCX`, `XLS/XLSX`, `PPT/PPTX`, `XML`, `CSV`, `TXT`, `ZIP`, `RAR`).
+- **Doble registro en TinyMCE 7+:** Registra simultáneamente `ifmup` e `ibrowser` para compatibilidad total con proyectos nuevos y existentes.
+
+---
+
+## Instalación rápida (Modo Standalone)
+
+1. Copia la carpeta `ifmup/` dentro de tu proyecto web (por ejemplo en `assets/tinymce/plugins/ifmup/`).
+2. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:
+   ```bash
+   php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
+   ```
+3. Genera el token en tu backend con `IfmupToken::generate($usuario, $secretKey)` y cárgalo en `tinymce.init(...)` (consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php)).
+
+---
+
+## Licencia
+
+Licencia MIT — Desarrollado por **Oliver Leuyim Angel — [Dim Works](https://dimworks.org)**.
