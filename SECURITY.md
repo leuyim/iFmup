@@ -17,4 +17,4 @@
 
 ## Reporting a Vulnerability
 
-Please report security issues privately via https://dimworks.org or by contacting the maintainer directly instead of opening a public issue with exploit details.
+Please report security issues privately via https://www.dimworks.org or by contacting the maintainer directly instead of opening a public issue with exploit details.

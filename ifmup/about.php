@@ -88,7 +88,7 @@ $navQueryStr = http_build_query($baseNavQuery);
                 <dd><?php echo htmlspecialchars(IFMUP_MODE === 'dwk' ? ifmup_t('about_mode_dwk') : ifmup_t('about_mode_standalone'), ENT_QUOTES, 'UTF-8'); ?></dd>
 
                 <dt><?php echo htmlspecialchars(ifmup_t('about_website_label'), ENT_QUOTES, 'UTF-8'); ?></dt>
-                <dd><a href="https://dimworks.org" target="_blank" rel="noopener noreferrer">dimworks.org</a> · <a href="https://github.com/leuyim/iFmup" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
+                <dd><a href="https://www.dimworks.org" target="_blank" rel="noopener noreferrer">www.dimworks.org</a> · <a href="https://github.com/leuyim/iFmup" target="_blank" rel="noopener noreferrer">GitHub</a></dd>
 
                 <dt><?php echo htmlspecialchars(ifmup_t('about_plugin_label'), ENT_QUOTES, 'UTF-8'); ?></dt>
                 <dd>iFmup (File Manager &amp; Upload for TinyMCE 7+)</dd>

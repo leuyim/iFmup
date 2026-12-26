@@ -14,7 +14,7 @@
 
 *[English documentation](README.md) · Documentación en Español*
 
-**iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **[Dim Works](https://dimworks.org)**.
+**iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **[Dim Works](https://www.dimworks.org)** ([www.dimworks.org](https://www.dimworks.org)).
 
 Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versión **v4.0.0** se desacopla completamente para que cualquier proyecto PHP con TinyMCE 7+ pueda usarlo de forma independiente (**Standalone**), incorporando además un **adaptador inteligente** que detecta automáticamente si está corriendo dentro de Dim Works Kernel.
 
@@ -74,4 +74,4 @@ Validadas automáticamente con GitHub Actions en **PHP 7.4, 8.1, 8.3 y 8.4**.
 
 ## Licencia
 
-Licencia MIT — Desarrollado por **[Dim Works](https://dimworks.org)**.
+Licencia MIT — Desarrollado por **[Dim Works](https://www.dimworks.org)** ([www.dimworks.org](https://www.dimworks.org)).

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * iFmup v4.0.0 — Standalone TinyMCE 7+ Integration Example
- * Author: Dim Works (https://dimworks.org)
+ * Author: Dim Works (https://www.dimworks.org)
  *
  * Usage:
  * 1. Copy `ifmup/config/config.example.php` to `ifmup/config/config.php`
@@ -44,7 +44,7 @@ try {
 </head>
 <body style="font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem;">
     <h1>iFmup File Manager &amp; Upload — Standalone Demo</h1>
-    <p>Built by <a href="https://dimworks.org" target="_blank" rel="noopener noreferrer">Dim Works</a>.</p>
+    <p>Built by <a href="https://www.dimworks.org" target="_blank" rel="noopener noreferrer">Dim Works (www.dimworks.org)</a>.</p>
 
     <?php if ($configError !== ''): ?>
         <div style="padding: 1rem; background: #fee2e2; border: 1px solid #ef4444; border-radius: 6px; color: #991b1b; margin-bottom: 1rem;">

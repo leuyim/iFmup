@@ -17,4 +17,4 @@ We pledge to make participation in the **iFmup** community a harassment-free exp
 
 ## Enforcement
 
-Project maintainers may remove, edit, or reject comments, commits, or issues that violate this Code of Conduct. Reports can be sent privately via https://dimworks.org.
+Project maintainers may remove, edit, or reject comments, commits, or issues that violate this Code of Conduct. Reports can be sent privately via https://www.dimworks.org.

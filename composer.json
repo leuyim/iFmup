@@ -3,7 +3,7 @@
     "description": "Security-hardened file manager & resumable chunked media uploader for TinyMCE 7+ (Standalone & Dim Works Kernel adapter, 6 languages, OWASP Top 10).",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://dimworks.org",
+    "homepage": "https://www.dimworks.org",
     "keywords": [
         "tinymce",
         "tinymce-plugin",
@@ -18,7 +18,7 @@
     "authors": [
         {
             "name": "Dim Works",
-            "homepage": "https://dimworks.org",
+            "homepage": "https://www.dimworks.org",
             "role": "Developer"
         }
     ],

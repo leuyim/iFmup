@@ -55,7 +55,7 @@ return [
     // Branding
     'branding_name' => 'iFmup',
     'branding_author' => 'Dim Works',
-    'branding_url' => 'https://dimworks.org',
+    'branding_url' => 'https://www.dimworks.org',
 
     // Logging
     'debug' => false,

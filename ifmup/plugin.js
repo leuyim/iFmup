@@ -261,7 +261,7 @@
                     return {
                         longname: 'iFmup File Manager & Media Browser (TinyMCE 7+)',
                         author: 'Dim Works',
-                        authorurl: 'https://dimworks.org',
+                        authorurl: 'https://www.dimworks.org',
                         infourl: 'https://github.com/leuyim/iFmup',
                         version: '4.0.0'
                     };
