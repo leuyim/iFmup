@@ -46,14 +46,14 @@ assert_true(IfmupToken::resolveActiveSecret('standalone', 'short') === null, 'St
 $strongSecret = bin2hex(random_bytes(32));
 assert_true(IfmupToken::resolveActiveSecret('standalone', $strongSecret) === $strongSecret, 'Standalone accepts 64-char hex secret');
 
-$tok = IfmupToken::generate('oliver_01', $strongSecret, 3600);
+$tok = IfmupToken::generate('demo_user_01', $strongSecret, 3600);
 $verified = IfmupToken::verify($tok, $strongSecret);
-assert_true($verified !== null && $verified['ctx'] === 'oliver_01', 'Standalone valid token verifies and restores ctx');
+assert_true($verified !== null && $verified['ctx'] === 'demo_user_01', 'Standalone valid token verifies and restores ctx');
 assert_true(IfmupToken::verify($tok . 'x', $strongSecret) === null, 'Tampered token signature is rejected');
 assert_true(IfmupToken::verify($tok, 'different_strong_secret_key_at_least_32_bytes_long') === null, 'Token with wrong secret is rejected');
 
 // Expired token test
-$expiredPayload = IfmupToken::base64UrlEncode((string)json_encode(['ctx' => 'oliver_01', 'exp' => time() - 10]));
+$expiredPayload = IfmupToken::base64UrlEncode((string)json_encode(['ctx' => 'demo_user_01', 'exp' => time() - 10]));
 $expiredSig = IfmupToken::base64UrlEncode(hash_hmac('sha256', $expiredPayload, $strongSecret, true));
 assert_true(IfmupToken::verify($expiredPayload . '.' . $expiredSig, $strongSecret) === null, 'Expired token is rejected');
 

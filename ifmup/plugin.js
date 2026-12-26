@@ -260,7 +260,7 @@
                 getInfo: function () {
                     return {
                         longname: 'iFmup File Manager & Media Browser (TinyMCE 7+)',
-                        author: 'Oliver Leuyim Angel — Dim Works',
+                        author: 'Dim Works',
                         authorurl: 'https://dimworks.org',
                         infourl: 'https://github.com/leuyim/iFmup',
                         version: '4.0.0'

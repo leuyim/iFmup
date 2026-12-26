@@ -76,7 +76,7 @@ $navQueryStr = http_build_query($baseNavQuery);
             <h2><i class="fas fa-info-circle"></i> <?php echo htmlspecialchars(ifmup_t('about_heading'), ENT_QUOTES, 'UTF-8'); ?></h2>
             <dl class="about-details">
                 <dt><?php echo htmlspecialchars(ifmup_t('about_author_label'), ENT_QUOTES, 'UTF-8'); ?></dt>
-                <dd>Oliver Leuyim Angel — Dim Works</dd>
+                <dd>Dim Works</dd>
 
                 <dt><?php echo htmlspecialchars(ifmup_t('about_origin_label'), ENT_QUOTES, 'UTF-8'); ?></dt>
                 <dd><?php echo htmlspecialchars(ifmup_t('about_origin_value'), ENT_QUOTES, 'UTF-8'); ?></dd>

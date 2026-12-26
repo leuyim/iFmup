@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * iFmup v4.0.0 — Standalone TinyMCE 7+ Integration Example
- * Author: Oliver Leuyim Angel — Dim Works (https://dimworks.org)
+ * Author: Dim Works (https://dimworks.org)
  *
  * Usage:
  * 1. Copy `ifmup/config/config.example.php` to `ifmup/config/config.php`

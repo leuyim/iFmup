@@ -54,7 +54,7 @@ return [
 
     // Branding
     'branding_name' => 'iFmup',
-    'branding_author' => 'Oliver Leuyim Angel — Dim Works',
+    'branding_author' => 'Dim Works',
     'branding_url' => 'https://dimworks.org',
 
     // Logging
