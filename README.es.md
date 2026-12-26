@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-# iFmup v4.0.1 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
+# iFmup v4.0.2 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
 
 *[English documentation](README.md) · Documentación en Español*
 

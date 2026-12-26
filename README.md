@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License"></a>
 </p>
 
-# iFmup v4.0.1 — File Manager & Chunked Media Uploader for TinyMCE 7+
+# iFmup v4.0.2 — File Manager & Chunked Media Uploader for TinyMCE 7+
 
 *English documentation · [Documentación en Español](README.es.md)*
 
@@ -190,6 +190,7 @@ ifmup/
 
 ## Changelog
 
+- **v4.0.2 (2026-12-26):** Standardized **Dim Works** (`https://www.dimworks.org`) brand attribution across documentation, Composer metadata, license, About page, and TinyMCE plugin metadata.
 - **v4.0.1 (2026-12-24):** Published stable Packagist package (`composer require leuyim/ifmup`), added `composer.json`, GitHub Actions CI matrix across PHP 7.4–8.4, animated `demo.gif` & UI screenshots, social preview banner, Packagist badges, and 100% GitHub Community Health templates.
 - **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), and PHP 7.4–8.4 support.
 - **v3.2.0 (2026-07-06):** Native audio upload/player support, sidebar multi-select toggle, inline SVG document/media icons, SVG upload fix.

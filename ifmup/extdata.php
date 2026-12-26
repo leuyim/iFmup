@@ -11,8 +11,8 @@ if (!defined('IFMUP_INTERNAL')) {
     exit('Direct access forbidden.');
 }
 
-define('IFMUP_VERSION', '4.0.0');
-define('IFMUP_RELEASE_DATE', '2026-12-24');
+define('IFMUP_VERSION', '4.0.2');
+define('IFMUP_RELEASE_DATE', '2026-12-26');
 
 require_once __DIR__ . '/lib/Security.php';
 require_once __DIR__ . '/lib/TokenHelper.php';
