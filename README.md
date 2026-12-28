@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License"></a>
 </p>
 
-# iFmup v4.0.2 — File Manager & Chunked Media Uploader for TinyMCE 7+
+# iFmup v4.0.3 — File Manager & Chunked Media Uploader for TinyMCE 7+
 
 *English documentation · [Documentación en Español](README.es.md)*
 
@@ -101,6 +101,7 @@ $token = IfmupToken::generate('user_42', $config['secret_key']);
 tinymce.init({
     selector: '#editor',
     license_key: 'gpl',
+    cache_suffix: '?v=4.0.3',
     plugins: 'advlist lists link image media table code ifmup',
     toolbar: 'undo redo | bold italic | link image media ifmup | code',
     external_plugins: {
@@ -112,6 +113,8 @@ tinymce.init({
 });
 </script>
 ```
+
+> **Cache-busting tip:** If your web server serves `.js` files with `Cache-Control: immutable`, bump `cache_suffix` (e.g. `'?v=4.0.3'`) in `tinymce.init(...)` whenever you upgrade iFmup so browsers immediately load the updated plugin.
 
 ---
 
@@ -190,6 +193,7 @@ ifmup/
 
 ## Changelog
 
+- **v4.0.3 (2026-12-28):** Fixed TinyMCE 7.9.1+ compatibility by registering custom plugin options (`ifmup_access_token`, `ibrowser_access_token`, `ifmup_default_gallery`, `ibrowser_default_gallery`, `ifmup_lang`, `ibrowser_context_identifier`) with `editor.options.register()`, added strict TinyMCE 7 Node.js regression tests in CI, and documented `cache_suffix` cache-busting for immutable JS assets.
 - **v4.0.2 (2026-12-26):** Standardized **Dim Works** (`https://www.dimworks.org`) brand attribution across documentation, Composer metadata, license, About page, and TinyMCE plugin metadata.
 - **v4.0.1 (2026-12-24):** Published stable Packagist package (`composer require leuyim/ifmup`), added `composer.json`, GitHub Actions CI matrix across PHP 7.4–8.4, animated `demo.gif` & UI screenshots, social preview banner, Packagist badges, and 100% GitHub Community Health templates.
 - **v4.0.0 (2026-12-24):** Decoupled Standalone architecture + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag & Drop uploads, type filter pills, individual file deletion in user gallery, dual TinyMCE plugin registration (`ifmup` + `ibrowser`), and PHP 7.4–8.4 support.

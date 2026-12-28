@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * iFmup v4.0.0 — Standalone TinyMCE 7+ Integration Example
+ * iFmup v4.0.3 — Standalone TinyMCE 7+ Integration Example
  * Author: Dim Works (https://www.dimworks.org)
  *
  * Usage:
@@ -59,6 +59,7 @@ try {
             selector: '#editor',
             height: 480,
             license_key: 'gpl',
+            cache_suffix: '?v=4.0.3',
             plugins: 'advlist autolink lists link image media table code fullscreen wordcount ifmup',
             toolbar: 'undo redo | styles | bold italic | alignleft aligncenter alignright | bullist numlist | link image media ifmup | code fullscreen',
             external_plugins: {

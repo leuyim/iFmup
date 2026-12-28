@@ -37,3 +37,28 @@ jobs:
 
       - name: Run automated security & smoke test suite
         run: php tests/security_and_smoke_test.php
+
+  js-plugin:
+    name: TinyMCE 7 JS Plugin Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify plugin.js and plugin.min.js parity
+        run: diff -u ifmup/plugin.js ifmup/plugin.min.js
+
+      - name: Syntax check JS files
+        run: |
+          node --check ifmup/plugin.js
+          node --check ifmup/plugin.min.js
+          node --check tests/tinymce7_plugin_test.js
+
+      - name: Run TinyMCE 7 strict option registration tests
+        run: node tests/tinymce7_plugin_test.js

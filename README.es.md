@@ -10,7 +10,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-# iFmup v4.0.2 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
+# iFmup v4.0.3 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
 
 *[English documentation](README.md) · Documentación en Español*
 
@@ -60,6 +60,7 @@ Descarga el ZIP de la última versión desde [Releases](https://github.com/leuyi
    php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
    ```
 2. Genera el token en tu backend con `IfmupToken::generate($usuario, $secretKey)` y cárgalo en `tinymce.init(...)` (consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php)).
+3. Si tu servidor entrega archivos `.js` con `Cache-Control: immutable`, agrega o actualiza `cache_suffix: '?v=4.0.3'` en `tinymce.init(...)` al actualizar el plugin para invalidar la caché del navegador.
 
 ---
 

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * iFmup v4.0.0 Automated Security & Smoke Test Suite
+ * iFmup v4.0.3 Automated Security & Smoke Test Suite
  */
 
 define('IFMUP_INTERNAL', true);
@@ -131,6 +131,31 @@ if ($pdo instanceof PDO) {
     $count = (int)$pdo->query('SELECT COUNT(*) FROM general_images')->fetchColumn();
     assert_true($ok && $count === 1, 'SQLite prepared insert and count succeeded');
 }
+
+// 8. TinyMCE 7 plugin registration & version parity checks
+$pluginJs = (string)file_get_contents($root . '/plugin.js');
+$pluginMinJs = (string)file_get_contents($root . '/plugin.min.js');
+assert_true($pluginJs !== '' && $pluginJs === $pluginMinJs, 'plugin.js and plugin.min.js are identical');
+assert_true(strpos($pluginJs, 'function registerOptions(editor)') !== false, 'plugin.js defines registerOptions(editor)');
+assert_true(strpos($pluginJs, 'registerOptions(editor);') !== false, 'plugin.js invokes registerOptions(editor)');
+assert_true(strpos($pluginJs, 'editor.options.register(') !== false, 'plugin.js calls editor.options.register(...)');
+
+$expectedOptions = [
+    'ifmup_access_token',
+    'ibrowser_access_token',
+    'ifmup_default_gallery',
+    'ibrowser_default_gallery',
+    'ifmup_lang',
+    'ibrowser_context_identifier',
+];
+foreach ($expectedOptions as $optName) {
+    assert_true(strpos($pluginJs, "'{$optName}'") !== false, "plugin.js registers option {$optName}");
+}
+
+$extdataSrc = (string)file_get_contents($root . '/extdata.php');
+preg_match("/define\('IFMUP_VERSION',\s*'([^']+)'\);/", $extdataSrc, $verMatch);
+$ifmupVer = $verMatch[1] ?? '';
+assert_true($ifmupVer === '4.0.3' && strpos($pluginJs, "version: '{$ifmupVer}'") !== false, "plugin.js version matches IFMUP_VERSION ({$ifmupVer})");
 
 // Cleanup temp test dir
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmpBase, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);

@@ -110,6 +110,7 @@ $navQueryStr = http_build_query($baseNavQuery);
             <h3 style="font-size: 1.05rem; color: #343a40; margin-bottom: 0.65rem;"><i class="fas fa-history" style="color: #007bff; margin-right: 0.45rem;"></i> <?php echo htmlspecialchars(ifmup_t('about_changelog_heading'), ENT_QUOTES, 'UTF-8'); ?></h3>
             <div class="about-changelog-box">
                 <ul>
+                    <li><strong>v4.0.3 (2026-12-28)</strong> — Fixed TinyMCE 7+ custom option registration via <code>editor.options.register()</code> (<code>ifmup_*</code> / <code>ibrowser_*</code>) and documented <code>cache_suffix</code> cache-busting for immutable JS caching.</li>
                     <li><strong>v4.0.2 (2026-12-26)</strong> — Standardized Dim Works (<code>www.dimworks.org</code>) attribution, Composer/Packagist polish, and updated plugin metadata.</li>
                     <li><strong>v4.0.0 (2026-12-24)</strong> — Standalone + Smart DWK Auto-Detection, 6 languages (EN/ES/PT/FR/DE/IT), OWASP Top 10 hardening, Drag &amp; Drop, media type filters, single-file delete, dual TinyMCE 7 plugin registration (<code>ifmup</code> + <code>ibrowser</code>).</li>
                     <li><strong>v3.2.0 (2026-07-06)</strong> — Native audio support, sidebar multi-select toggle, inline SVG document/media icons, SVG upload fix.</li>

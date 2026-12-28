@@ -24,8 +24,34 @@
         return defaultValue;
     }
 
+    function registerOptions(editor) {
+        if (!editor.options || typeof editor.options.register !== 'function') {
+            return;
+        }
+        var stringOptions = [
+            'ifmup_access_token',
+            'ibrowser_access_token',
+            'ifmup_default_gallery',
+            'ibrowser_default_gallery',
+            'ifmup_lang',
+            'ibrowser_context_identifier'
+        ];
+        for (var i = 0; i < stringOptions.length; i++) {
+            var key = stringOptions[i];
+            if (typeof editor.options.isRegistered === 'function' && editor.options.isRegistered(key)) {
+                continue;
+            }
+            editor.options.register(key, {
+                processor: 'string',
+                default: ''
+            });
+        }
+    }
+
     function createPlugin(pluginName) {
         return function (editor, pluginUrl) {
+            registerOptions(editor);
+
             function IBrowserInternal() {
                 this.editorInstance = editor;
                 this.selectedElement = null;
@@ -263,7 +289,7 @@
                         author: 'Dim Works',
                         authorurl: 'https://www.dimworks.org',
                         infourl: 'https://github.com/leuyim/iFmup',
-                        version: '4.0.2'
+                        version: '4.0.3'
                     };
                 }
             };
