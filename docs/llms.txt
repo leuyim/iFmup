@@ -1,0 +1,22 @@
+# iFmup
+
+> Security-hardened file manager and resumable chunked media uploader for TinyMCE 7+ (PHP 7.4–8.4, 6 languages, OWASP Top 10 hardened, MIT License), built by [Dim Works](https://www.dimworks.org).
+
+## Key Features
+- **Smart Environment Adapter (`auto` | `standalone` | `dwk`):** Works standalone with any PHP 7.4–8.4 app or auto-detects Dim Works Kernel (DWK).
+- **Resumable Chunked Uploads + Drag & Drop:** Handles large media files (up to 500 MB default) in 5 MB chunks, bypassing restrictive `php.ini` limits.
+- **OWASP Top 10 Hardened:** Fail-closed HMAC-SHA256 tokens, Double Submit Cookie CSRF, per-user chunk isolation, strict `finfo` + `getimagesize()` validation, PHP payload scanning, and nonce-based CSP.
+- **6 Built-in Languages:** English (`en`), Español (`es`), Português (`pt`), Français (`fr`), Deutsch (`de`), Italiano (`it`).
+- **Rich Media Support:** Images (`JPG`, `PNG`, `GIF`, `WEBP`, `AVIF`) with multi-image gallery builder, HTML5 video/audio players, and inline SVG PDF cards.
+
+## Install
+- Composer / Packagist: `composer require leuyim/ifmup`
+- License: MIT
+
+## Links
+- [GitHub Repository](https://github.com/leuyim/iFmup)
+- [Packagist (`leuyim/ifmup`)](https://packagist.org/packages/leuyim/ifmup)
+- [Latest Release (v4.0.3)](https://github.com/leuyim/iFmup/releases/latest)
+- [Project Landing Page](https://leuyim.github.io/iFmup/)
+- [Dim Works Open Source Hub](https://leuyim.github.io/)
+- [Dim Works Website](https://www.dimworks.org)

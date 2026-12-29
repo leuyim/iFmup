@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iFmup v4.0.3 — Security-Hardened File Manager &amp; Chunked Uploader for TinyMCE 7+ | Dim Works</title>
+  <meta name="description" content="iFmup is an MIT-licensed, OWASP Top 10 hardened file manager and resumable chunked media uploader for TinyMCE 7+ (PHP 7.4–8.4, 6 languages, zero SaaS lock-in) built by Dim Works.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Dim Works — Oliver Leuyim Angel">
+  <link rel="canonical" href="https://leuyim.github.io/iFmup/">
+  <link rel="alternate" type="text/markdown" href="https://leuyim.github.io/iFmup/llms.txt" title="iFmup LLM Context">
+  <meta property="og:title" content="iFmup v4.0.3 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
+  <meta property="og:description" content="Self-hosted PHP 7.4–8.4 file manager and 5 MB resumable chunked uploader for TinyMCE 7+. OWASP Top 10 hardened, 6 languages, MIT License.">
+  <meta property="og:url" content="https://leuyim.github.io/iFmup/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="iFmup by Dim Works">
+  <meta property="og:image" content="https://leuyim.github.io/iFmup/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iFmup v4.0.3 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
+  <meta name="twitter:description" content="Self-hosted, OWASP Top 10 hardened TinyMCE 7+ plugin by Dim Works.">
+  <meta name="twitter:image" content="https://leuyim.github.io/iFmup/social-preview.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+        "@id": "https://leuyim.github.io/iFmup/#software",
+        "name": "iFmup",
+        "softwareVersion": "4.0.3",
+        "applicationCategory": "WebApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "url": "https://leuyim.github.io/iFmup/",
+        "codeRepository": "https://github.com/leuyim/iFmup",
+        "downloadUrl": "https://github.com/leuyim/iFmup/releases/latest",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": ["PHP", "JavaScript"],
+        "screenshot": "https://leuyim.github.io/iFmup/social-preview.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": {
+          "@type": "Organization",
+          "name": "Dim Works",
+          "url": "https://www.dimworks.org",
+          "founder": {
+            "@type": "Person",
+            "name": "Oliver Leuyim Angel",
+            "alternateName": "leuyim",
+            "sameAs": ["https://github.com/leuyim", "https://leuyim.github.io/"]
+          }
+        },
+        "featureList": [
+          "Smart environment adapter: auto, standalone, or Dim Works Kernel (DWK)",
+          "Resumable 5 MB chunked uploads up to 500 MB with Drag & Drop",
+          "OWASP Top 10 hardened (HMAC-SHA256, CSRF, finfo + getimagesize, CSP nonces)",
+          "6 built-in languages (EN, ES, PT, FR, DE, IT)",
+          "PHP 7.4 to 8.4 and TinyMCE 7+ compatible"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://leuyim.github.io/iFmup/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What makes iFmup different from SaaS TinyMCE file managers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iFmup v4.0.3 is MIT-licensed, completely self-hosted on PHP 7.4–8.4, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install iFmup with Composer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run composer require leuyim/ifmup (published on Packagist) or download the latest release archive from GitHub Releases."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does iFmup require Dim Works Kernel (DWK)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Since v4.0.0, iFmup includes a smart adapter (auto | standalone | dwk) that runs standalone in any PHP 7.4–8.4 project while auto-detecting DWK if present."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What security controls are included in iFmup?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "iFmup enforces fail-closed HMAC-SHA256 tokens, Double Submit Cookie CSRF protection, per-user chunk isolation, finfo and getimagesize() content verification, PHP payload scanning, strict HTML escaping, and per-request CSP nonces."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1220; --surface:#111c32; --border:#243554; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --radius:12px; --maxw:1080px; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at top right,#162849 0%,var(--bg) 42%); color:var(--text); line-height:1.6; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:var(--maxw); margin:0 auto; padding:0 20px; }
+    header { border-bottom:1px solid var(--border); background:rgba(11,18,32,0.92); position:sticky; top:0; z-index:10; backdrop-filter:blur(8px); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; flex-wrap:wrap; }
+    .brand { font-weight:700; color:#fff; font-size:1.05rem; }
+    .brand span { color:var(--accent); }
+    .nav-links { display:flex; gap:18px; font-size:0.92rem; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); }
+    .nav-links a:hover { color:#fff; }
+    .hero { padding:44px 0 28px; }
+    .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .badge { font-size:0.78rem; font-weight:600; padding:4px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--accent); }
+    .badge.ok { color:var(--ok); }
+    h1 { font-size:clamp(1.9rem,3.8vw,2.7rem); line-height:1.15; margin:0 0 14px; color:#fff; }
+    .lead { font-size:1.08rem; color:#cbd5e1; max-width:820px; margin:0 0 22px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:26px; }
+    .btn { display:inline-block; padding:10px 18px; border-radius:8px; font-weight:600; font-size:0.94rem; border:1px solid var(--border); background:var(--surface); color:#fff; }
+    .btn.primary { background:var(--accent); color:#061221; border-color:var(--accent); }
+    .btn:hover { text-decoration:none; filter:brightness(1.08); }
+    section { padding:32px 0; border-top:1px solid rgba(36,53,84,0.55); }
+    h2 { font-size:1.45rem; color:#fff; margin:0 0 14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    .card img { width:100%; height:auto; display:block; background:#0a101d; }
+    .card-body { padding:14px; }
+    .card-body h3 { margin:0 0 6px; font-size:1.05rem; color:#fff; }
+    .card-body p { margin:0; font-size:0.9rem; color:var(--muted); }
+    pre { background:#070d18; border:1px solid var(--border); border-radius:10px; padding:16px; overflow-x:auto; font-size:0.88rem; color:#e2e8f0; }
+    details { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+    summary { cursor:pointer; font-weight:600; color:#fff; }
+    details p { margin:10px 0 0; color:#cbd5e1; font-size:0.94rem; }
+    .es-box { background:var(--surface); border-left:4px solid var(--accent); border-radius:8px; padding:16px 18px; color:#cbd5e1; }
+    footer { border-top:1px solid var(--border); padding:26px 0 38px; color:var(--muted); font-size:0.88rem; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://leuyim.github.io/iFmup/">i<span>Fmup</span> v4.0.3</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#preview">Preview</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://packagist.org/packages/leuyim/ifmup">Packagist</a>
+        <a href="https://github.com/leuyim/iFmup">GitHub</a>
+        <a href="https://leuyim.github.io/">Dim Works Open Source Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" style="border-top:0;">
+      <div class="badges">
+        <span class="badge ok">v4.0.3 Latest</span>
+        <span class="badge">PHP 7.4–8.4</span>
+        <span class="badge">TinyMCE 7+</span>
+        <span class="badge">OWASP Top 10 Hardened</span>
+        <span class="badge">6 Languages</span>
+        <span class="badge">MIT License</span>
+      </div>
+      <h1>Security-Hardened File Manager &amp; Chunked Media Uploader for TinyMCE 7+</h1>
+      <p class="lead"><strong>iFmup</strong> is a fast, lightweight, self-hosted file browser and resumable 5 MB chunked uploader built by <a href="https://www.dimworks.org">Dim Works</a> for TinyMCE 7+ and PHP 7.4–8.4. Works standalone in any PHP project or auto-detects Dim Works Kernel (DWK).</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/leuyim/iFmup">View on GitHub</a>
+        <a class="btn" href="https://packagist.org/packages/leuyim/ifmup">Packagist (leuyim/ifmup)</a>
+        <a class="btn" href="https://github.com/leuyim/iFmup/releases/latest">Latest Release</a>
+        <a class="btn" href="https://leuyim.github.io/iFmup/llms.txt">llms.txt</a>
+      </div>
+    </section>
+
+    <section id="preview">
+      <h2>Visual Preview</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="screenshots/gallery-browser.png" loading="lazy" alt="iFmup gallery browser with media type filters, live search, and multi-select">
+          <div class="card-body"><h3>Media Browser &amp; Multi-Select</h3><p>Type filters (All, Images, Video, Audio, Docs), live search, and lazy pagination.</p></div>
+        </article>
+        <article class="card">
+          <img src="screenshots/chunked-upload.png" loading="lazy" alt="iFmup resumable 5 MB chunked upload and user folder manager">
+          <div class="card-body"><h3>Resumable Chunked Upload</h3><p>Drag &amp; drop up to 500 MB in 5 MB chunks, bypassing restrictive <code>php.ini</code> limits.</p></div>
+        </article>
+        <article class="card">
+          <img src="screenshots/tinymce-modal.png" loading="lazy" alt="TinyMCE 7 inserted gallery, video/audio players, and PDF cards from iFmup">
+          <div class="card-body"><h3>TinyMCE 7+ Output</h3><p>Responsive gallery builder, inline SVG PDF cards, and HTML5 audio/video players.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Quick Install</h2>
+      <pre><code>composer require leuyim/ifmup</code></pre>
+      <p style="color:#cbd5e1;margin-bottom:0;">Configure via <code>config/config.php</code> or <code>IFMUP_*</code> environment variables. Smart adapter modes: <code>auto</code> | <code>standalone</code> | <code>dwk</code>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <details open><summary>What makes iFmup different from SaaS TinyMCE file managers?</summary><p>iFmup v4.0.3 is MIT-licensed, completely self-hosted on PHP 7.4–8.4, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in.</p></details>
+      <details><summary>How do I install iFmup with Composer?</summary><p>Run <code>composer require leuyim/ifmup</code> (published on Packagist) or download the latest release archive from GitHub Releases.</p></details>
+      <details><summary>Does iFmup require Dim Works Kernel (DWK)?</summary><p>No. Since v4.0.0, iFmup includes a smart adapter (<code>auto | standalone | dwk</code>) that runs standalone in any PHP 7.4–8.4 project while auto-detecting DWK if present.</p></details>
+      <details><summary>What security controls are included in iFmup?</summary><p>Fail-closed HMAC-SHA256 tokens, Double Submit Cookie CSRF protection, per-user chunk isolation, <code>finfo</code> and <code>getimagesize()</code> content verification, PHP payload scanning, strict HTML escaping, and per-request CSP nonces.</p></details>
+    </section>
+
+    <section>
+      <h2>Resumen en Espa&ntilde;ol</h2>
+      <div class="es-box"><strong>iFmup v4.0.3</strong> es un gestor de archivos y cargador resumible por fragmentos (5 MB) para <strong>TinyMCE 7+</strong> en <strong>PHP 7.4–8.4</strong>, desarrollado por <a href="https://www.dimworks.org">Dim Works</a> bajo licencia MIT. Incluye 6 idiomas, protecci&oacute;n OWASP Top 10, adaptador inteligente (<code>auto | standalone | dwk</code>) y paquete oficial en Packagist (<code>composer require leuyim/ifmup</code>).</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="https://leuyim.github.io/">Dim Works Open Source Hub</a>
+        <a href="https://github.com/leuyim/iFmup">GitHub</a>
+        <a href="https://packagist.org/packages/leuyim/ifmup">Packagist</a>
+        <a href="https://leuyim.github.io/iFmup/llms.txt">llms.txt</a>
+        <a href="https://leuyim.github.io/iFmup/sitemap.xml">sitemap.xml</a>
+        <a href="https://www.dimworks.org">dimworks.org</a>
+      </div>
+      <p style="margin:0;">&copy; 2026 Dim Works &middot; Oliver Leuyim Angel (<a href="https://github.com/leuyim">@leuyim</a>) &middot; MIT License.</p>
+    </div>
+  </footer>
+</body>
+</html>
