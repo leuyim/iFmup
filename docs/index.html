@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>iFmup v4.0.3 — Security-Hardened File Manager &amp; Chunked Uploader for TinyMCE 7+ | Dim Works</title>
+  <title>iFmup v4.1.0 — Security-Hardened File Manager &amp; Chunked Uploader for TinyMCE 7+ | Dim Works</title>
   <meta name="description" content="iFmup is a free, MIT-licensed, self-hosted alternative to Tiny Drive, MoxieManager, and Responsive Filemanager for TinyMCE 7+ and HugeMCE (PHP 7.4–8.4, 5 MB resumable chunked uploads, OWASP Top 10 hardened, 6 languages) built by Dim Works.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Dim Works — Oliver Leuyim Angel">
   <link rel="canonical" href="https://leuyim.github.io/iFmup/">
   <link rel="alternate" type="text/markdown" href="https://leuyim.github.io/iFmup/llms.txt" title="iFmup LLM Context">
-  <meta property="og:title" content="iFmup v4.0.3 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
+  <meta property="og:title" content="iFmup v4.1.0 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
   <meta property="og:description" content="Free, self-hosted alternative to Tiny Drive, MoxieManager &amp; Responsive Filemanager for TinyMCE 7+ / HugeMCE (PHP 7.4–8.4, OWASP Top 10, MIT License).">
   <meta property="og:url" content="https://leuyim.github.io/iFmup/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="iFmup by Dim Works">
   <meta property="og:image" content="https://leuyim.github.io/iFmup/social-preview.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="iFmup v4.0.3 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
+  <meta name="twitter:title" content="iFmup v4.1.0 — TinyMCE 7+ File Manager &amp; Chunked Uploader">
   <meta name="twitter:description" content="Self-hosted, OWASP Top 10 hardened TinyMCE 7+ plugin by Dim Works.">
   <meta name="twitter:image" content="https://leuyim.github.io/iFmup/social-preview.png">
   <script type="application/ld+json">
@@ -27,7 +27,7 @@
         "@type": ["SoftwareApplication", "SoftwareSourceCode"],
         "@id": "https://leuyim.github.io/iFmup/#software",
         "name": "iFmup",
-        "softwareVersion": "4.0.3",
+        "softwareVersion": "4.1.0",
         "applicationCategory": "WebApplication",
         "operatingSystem": "Linux, macOS, Windows",
         "url": "https://leuyim.github.io/iFmup/",
@@ -67,7 +67,7 @@
             "name": "What makes iFmup different from SaaS TinyMCE file managers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "iFmup v4.0.3 is a free, MIT-licensed, self-hosted open-source alternative to Tiny Drive, MoxieManager, and legacy Responsive Filemanager. It runs on PHP 7.4–8.4 with TinyMCE 7+ and HugeMCE, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in."
+              "text": "iFmup v4.1.0 is a free, MIT-licensed, self-hosted open-source alternative to Tiny Drive, MoxieManager, and legacy Responsive Filemanager. It runs on PHP 7.4–8.4 with TinyMCE 7+ and HugeMCE, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in."
             }
           },
           {
@@ -143,7 +143,7 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="https://leuyim.github.io/iFmup/">i<span>Fmup</span> v4.0.3</a>
+      <a class="brand" href="https://leuyim.github.io/iFmup/">i<span>Fmup</span> v4.1.0</a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#preview">Preview</a>
         <a href="#install">Install</a>
@@ -158,7 +158,7 @@
   <main class="wrap">
     <section class="hero" style="border-top:0;">
       <div class="badges">
-        <span class="badge ok">v4.0.3 Latest</span>
+        <span class="badge ok">v4.1.0 Latest</span>
         <span class="badge">PHP 7.4–8.4</span>
         <span class="badge">TinyMCE 7+</span>
         <span class="badge">OWASP Top 10 Hardened</span>
@@ -201,7 +201,7 @@
 
     <section id="faq">
       <h2>Frequently Asked Questions</h2>
-      <details open><summary>What makes iFmup different from SaaS TinyMCE file managers?</summary><p>iFmup v4.0.3 is MIT-licensed, completely self-hosted on PHP 7.4–8.4, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in.</p></details>
+      <details open><summary>What makes iFmup different from SaaS TinyMCE file managers?</summary><p>iFmup v4.1.0 is MIT-licensed, completely self-hosted on PHP 7.4–8.4, supports resumable 5 MB chunked uploads and 6 languages, and applies OWASP Top 10 hardening without external SaaS fees or data lock-in.</p></details>
       <details><summary>How do I install iFmup with Composer?</summary><p>Run <code>composer require leuyim/ifmup</code> (published on Packagist) or download the latest release archive from GitHub Releases.</p></details>
       <details><summary>Does iFmup require Dim Works Kernel (DWK)?</summary><p>No. Since v4.0.0, iFmup includes a smart adapter (<code>auto | standalone | dwk</code>) that runs standalone in any PHP 7.4–8.4 project while auto-detecting DWK if present.</p></details>
       <details><summary>What security controls are included in iFmup?</summary><p>Fail-closed HMAC-SHA256 tokens, Double Submit Cookie CSRF protection, per-user chunk isolation, <code>finfo</code> and <code>getimagesize()</code> content verification, PHP payload scanning, strict HTML escaping, and per-request CSP nonces.</p></details>
@@ -209,7 +209,7 @@
 
     <section>
       <h2>Resumen en Espa&ntilde;ol</h2>
-      <div class="es-box"><strong>iFmup v4.0.3</strong> es un gestor de archivos y cargador resumible por fragmentos (5 MB) para <strong>TinyMCE 7+</strong> en <strong>PHP 7.4–8.4</strong>, desarrollado por <a href="https://www.dimworks.org">Dim Works</a> bajo licencia MIT. Incluye 6 idiomas, protecci&oacute;n OWASP Top 10, adaptador inteligente (<code>auto | standalone | dwk</code>) y paquete oficial en Packagist (<code>composer require leuyim/ifmup</code>).</div>
+      <div class="es-box"><strong>iFmup v4.1.0</strong> es un gestor de archivos y cargador resumible por fragmentos (5 MB) para <strong>TinyMCE 7+</strong> y <strong>HugeMCE</strong> en <strong>PHP 7.4–8.4</strong>, desarrollado por <a href="https://www.dimworks.org">Dim Works</a> bajo licencia MIT. Incluye instalaci&oacute;n en 1 comando (<code>vendor/bin/ifmup-init</code> / <code>npx tinymce-ifmup init</code>), helper <code>IfmupToken::forUser()</code>, 6 idiomas, protecci&oacute;n OWASP Top 10 y paquetes en Packagist (<code>composer require leuyim/ifmup</code>) y npm (<code>npm install tinymce-ifmup</code>).</div>
     </section>
   </main>
 

@@ -18,7 +18,7 @@
 - [GitHub Repository](https://github.com/leuyim/iFmup)
 - [Packagist (`leuyim/ifmup`)](https://packagist.org/packages/leuyim/ifmup)
 - [npm (`tinymce-ifmup`)](https://www.npmjs.com/package/tinymce-ifmup)
-- [Latest Release (v4.0.3)](https://github.com/leuyim/iFmup/releases/latest)
+- [Latest Release (v4.1.0)](https://github.com/leuyim/iFmup/releases/latest)
 - [Project Landing Page](https://leuyim.github.io/iFmup/)
 - [Dim Works Open Source Hub](https://leuyim.github.io/)
 - [Dim Works Website](https://www.dimworks.org)

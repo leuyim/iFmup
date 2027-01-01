@@ -11,7 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT License"></a>
 </p>
 
-# iFmup v4.0.3 — File Manager & Chunked Media Uploader for TinyMCE 7+
+# iFmup v4.1.0 — File Manager & Chunked Media Uploader for TinyMCE 7+
 
 *English documentation · [Documentación en Español](README.es.md)*
 
@@ -52,22 +52,34 @@ Originally created inside **Dim Works Kernel (DWK)**, **v4.0.0** decouples the p
 
 ## Installation & Quick Start (Standalone Mode)
 
-### Option A — Composer (Recommended for PHP Projects)
-```bash
-composer require leuyim/ifmup
-```
-Copy or expose `vendor/leuyim/ifmup/ifmup/` into your public TinyMCE plugins directory (e.g. `public/assets/tinymce/plugins/ifmup`).
+### 1-Command Setup (Recommended)
+Copies `ifmup/` into your public web root and automatically writes `config/config.php` with a random 64-char hex `secret_key` (never overwrites an existing config unless `--force` is passed):
 
-### Option B — npm (Frontend / Asset Pipelines)
 ```bash
+# Via Composer
+composer require leuyim/ifmup
+php vendor/bin/ifmup-init --target=public/assets/tinymce/plugins/ifmup --lang=en
+
+# Or via npm
 npm install tinymce-ifmup
+npx tinymce-ifmup init public/assets/tinymce/plugins/ifmup --lang=en
 ```
-Copy or expose `node_modules/tinymce-ifmup/ifmup/` into your PHP web root (for example `public/assets/tinymce/plugins/ifmup/`) so `ibrowser.php` and its PHP backend endpoints run alongside `plugin.min.js`.
+
+Then generate a signed token in **2 lines of PHP** (automatically reads `IFMUP_SECRET_KEY` or `config/config.php`):
+
+```php
+<?php
+require_once __DIR__ . '/public/assets/tinymce/plugins/ifmup/lib/TokenHelper.php';
+$token = IfmupToken::forUser((string)$_SESSION['user_id']);
+?>
+```
+
+*(Prefer environment variables only? Run `php vendor/bin/ifmup-init --env-only` or `npx tinymce-ifmup keygen` to print a ready-to-paste `IFMUP_SECRET_KEY=...` line.)*
 
 ### Option C — Direct Release Download
 Download the latest ZIP from [GitHub Releases](https://github.com/leuyim/iFmup/releases/latest) and extract the `ifmup/` folder into your TinyMCE `plugins/` directory.
 
-### 1. Configure `secret_key`
+### Manual `secret_key` Setup (Optional)
 Copy `ifmup/config/config.example.php` to `ifmup/config/config.php` and set a strong random key (minimum 32 characters):
 
 ```php
@@ -91,24 +103,20 @@ php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
 
 *(Alternatively, set `IFMUP_SECRET_KEY` as an environment variable.)*
 
-### 2. Generate a token & initialize TinyMCE 7
+### Initialize TinyMCE 7
 
 See [`examples/standalone_demo.php`](examples/standalone_demo.php) for a complete working template:
 
 ```php
 <?php
-define('IFMUP_INTERNAL', true);
-require_once '/path/to/ifmup/lib/Security.php';
 require_once '/path/to/ifmup/lib/TokenHelper.php';
-
-$config = require '/path/to/ifmup/config/config.php';
-$token = IfmupToken::generate('user_42', $config['secret_key']);
+$token = IfmupToken::forUser('user_42');
 ?>
 <script>
 tinymce.init({
     selector: '#editor',
     license_key: 'gpl',
-    cache_suffix: '?v=4.0.3',
+    cache_suffix: '?v=4.1.0',
     plugins: 'advlist lists link image media table code ifmup',
     toolbar: 'undo redo | bold italic | link image media ifmup | code',
     external_plugins: {
@@ -121,7 +129,7 @@ tinymce.init({
 </script>
 ```
 
-> **Cache-busting tip:** If your web server serves `.js` files with `Cache-Control: immutable`, bump `cache_suffix` (e.g. `'?v=4.0.3'`) in `tinymce.init(...)` whenever you upgrade iFmup so browsers immediately load the updated plugin.
+> **Cache-busting tip:** If your web server serves `.js` files with `Cache-Control: immutable`, bump `cache_suffix` (e.g. `'?v=4.1.0'`) in `tinymce.init(...)` whenever you upgrade iFmup so browsers immediately load the updated plugin.
 
 ---
 
@@ -200,6 +208,7 @@ ifmup/
 
 ## Changelog
 
+- **v4.1.0 (2027-01-01):** Added 1-command CLI setup installers (`vendor/bin/ifmup-init` for Composer and `npx tinymce-ifmup init` for npm), 1-line `IfmupToken::forUser()` helper (auto-reads `IFMUP_SECRET_KEY` or `config/config.php`), and published `tinymce-ifmup` on npm with automated Node 24 publishing.
 - **v4.0.3 (2026-12-28):** Fixed TinyMCE 7.9.1+ compatibility by registering custom plugin options (`ifmup_access_token`, `ibrowser_access_token`, `ifmup_default_gallery`, `ibrowser_default_gallery`, `ifmup_lang`, `ibrowser_context_identifier`) with `editor.options.register()`, added strict TinyMCE 7 Node.js regression tests in CI, and documented `cache_suffix` cache-busting for immutable JS assets.
 - **v4.0.2 (2026-12-26):** Standardized **Dim Works** (`https://www.dimworks.org`) brand attribution across documentation, Composer metadata, license, About page, and TinyMCE plugin metadata.
 - **v4.0.1 (2026-12-24):** Published stable Packagist package (`composer require leuyim/ifmup`), added `composer.json`, GitHub Actions CI matrix across PHP 7.4–8.4, animated `demo.gif` & UI screenshots, social preview banner, Packagist badges, and 100% GitHub Community Health templates.

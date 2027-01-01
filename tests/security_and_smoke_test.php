@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * iFmup v4.0.3 Automated Security & Smoke Test Suite
+ * iFmup v4.1.0 Automated Security & Smoke Test Suite
  */
 
 define('IFMUP_INTERNAL', true);
@@ -155,7 +155,65 @@ foreach ($expectedOptions as $optName) {
 $extdataSrc = (string)file_get_contents($root . '/extdata.php');
 preg_match("/define\('IFMUP_VERSION',\s*'([^']+)'\);/", $extdataSrc, $verMatch);
 $ifmupVer = $verMatch[1] ?? '';
-assert_true($ifmupVer === '4.0.3' && strpos($pluginJs, "version: '{$ifmupVer}'") !== false, "plugin.js version matches IFMUP_VERSION ({$ifmupVer})");
+assert_true($ifmupVer === '4.1.0' && strpos($pluginJs, "version: '{$ifmupVer}'") !== false, "plugin.js version matches IFMUP_VERSION ({$ifmupVer})");
+
+// 9. IfmupToken::forUser() & Composer CLI (bin/ifmup-init) tests
+$prevEnvSecret = getenv('IFMUP_SECRET_KEY');
+$envSecret = bin2hex(random_bytes(32));
+putenv("IFMUP_SECRET_KEY={$envSecret}");
+$envTok = IfmupToken::forUser('env_user');
+$envVerified = IfmupToken::verify($envTok, $envSecret);
+assert_true(is_array($envVerified) && $envVerified['ctx'] === 'env_user', 'IfmupToken::forUser() uses IFMUP_SECRET_KEY env var');
+
+putenv('IFMUP_SECRET_KEY');
+unset($_ENV['IFMUP_SECRET_KEY'], $_SERVER['IFMUP_SECRET_KEY']);
+$cfgSecret = bin2hex(random_bytes(32));
+$tmpCfgFile = $tmpBase . '/test_config.php';
+file_put_contents($tmpCfgFile, "<?php\nreturn ['secret_key' => '{$cfgSecret}'];\n");
+$cfgTok = IfmupToken::forUser('cfg_user', 3600, $tmpCfgFile);
+$cfgVerified = IfmupToken::verify($cfgTok, $cfgSecret);
+assert_true(is_array($cfgVerified) && $cfgVerified['ctx'] === 'cfg_user', 'IfmupToken::forUser() reads config.php when env var is absent');
+
+$threwMissing = false;
+try {
+    IfmupToken::forUser('nobody', 3600, $tmpBase . '/nonexistent_config.php');
+} catch (RuntimeException $e) {
+    $threwMissing = true;
+}
+assert_true($threwMissing, 'IfmupToken::forUser() throws RuntimeException when unconfigured');
+
+if ($prevEnvSecret !== false) {
+    putenv("IFMUP_SECRET_KEY={$prevEnvSecret}");
+}
+
+$cliBin = dirname($root) . '/bin/ifmup-init';
+$cliTarget = $tmpBase . '/web/ifmup';
+$out1 = [];
+$rc1 = 0;
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($cliBin) . ' --target=' . escapeshellarg($cliTarget) . ' --lang=es', $out1, $rc1);
+$cliCfgPath = $cliTarget . '/config/config.php';
+assert_true($rc1 === 0 && is_file($cliCfgPath) && is_file($cliTarget . '/plugin.min.js') && is_file($cliTarget . '/ibrowser.php'), 'bin/ifmup-init copies files and generates config.php');
+$cliCfg1 = is_file($cliCfgPath) ? require $cliCfgPath : [];
+$sec1 = (string)($cliCfg1['secret_key'] ?? '');
+assert_true(preg_match('/^[a-f0-9]{64}$/', $sec1) === 1 && ($cliCfg1['default_lang'] ?? '') === 'es', 'bin/ifmup-init writes 64-char hex secret_key and default_lang=es');
+
+$out2 = [];
+$rc2 = 0;
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($cliBin) . ' --target=' . escapeshellarg($cliTarget), $out2, $rc2);
+$cliCfg2 = is_file($cliCfgPath) ? require $cliCfgPath : [];
+assert_true($rc2 === 0 && ($cliCfg2['secret_key'] ?? '') === $sec1, 'bin/ifmup-init preserves existing config.php without --force');
+
+$out3 = [];
+$rc3 = 0;
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($cliBin) . ' --target=' . escapeshellarg($cliTarget) . ' --force', $out3, $rc3);
+$cliCfg3 = is_file($cliCfgPath) ? require $cliCfgPath : [];
+$sec3 = (string)($cliCfg3['secret_key'] ?? '');
+assert_true($rc3 === 0 && preg_match('/^[a-f0-9]{64}$/', $sec3) === 1 && $sec3 !== $sec1, 'bin/ifmup-init rotates secret_key with --force');
+
+$outEnv = [];
+$rcEnv = 0;
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($cliBin) . ' --env-only', $outEnv, $rcEnv);
+assert_true($rcEnv === 0 && preg_match('/^IFMUP_SECRET_KEY=[a-f0-9]{64}$/', trim(implode("\n", $outEnv))) === 1, 'bin/ifmup-init --env-only prints valid IFMUP_SECRET_KEY');
 
 // Cleanup temp test dir
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($tmpBase, RecursiveDirectoryIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);

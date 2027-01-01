@@ -1,0 +1,185 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+/**
+ * iFmup 1-Command Setup CLI (Composer binary: vendor/bin/ifmup-init)
+ * Copies ifmup/ to your web root (optional) and writes config/config.php
+ * with a cryptographically random 64-char hex secret_key.
+ */
+
+if (PHP_SAPI !== 'cli') {
+    http_response_code(403);
+    exit('CLI only.');
+}
+
+$allowedLangs = ['auto', 'en', 'es', 'pt', 'fr', 'de', 'it'];
+$pkgRoot = dirname(__DIR__);
+$srcDir = $pkgRoot . '/ifmup';
+
+$target = null;
+$lang = 'auto';
+$force = false;
+$envOnly = false;
+$showHelp = false;
+
+foreach (array_slice($argv, 1) as $arg) {
+    if ($arg === '--help' || $arg === '-h') {
+        $showHelp = true;
+    } elseif ($arg === '--force') {
+        $force = true;
+    } elseif ($arg === '--env-only') {
+        $envOnly = true;
+    } elseif (strpos($arg, '--target=') === 0) {
+        $target = substr($arg, 9);
+    } elseif (strpos($arg, '--lang=') === 0) {
+        $lang = strtolower(substr($arg, 7));
+    } elseif (strpos($arg, '-') === 0) {
+        fwrite(STDERR, "Unknown option: {$arg}\nUse --help for usage.\n");
+        exit(1);
+    } elseif ($target === null) {
+        $target = $arg;
+    }
+}
+
+if ($showHelp) {
+    echo "iFmup Setup CLI\n\n";
+    echo "Usage:\n";
+    echo "  ifmup-init [--target=<dir>] [--lang=auto|en|es|pt|fr|de|it] [--force] [--env-only]\n\n";
+    echo "Options:\n";
+    echo "  --target=<dir>   Copy ifmup/ into <dir> and generate <dir>/config/config.php\n";
+    echo "  --lang=<code>    Default UI language (auto, en, es, pt, fr, de, it)\n";
+    echo "  --force          Overwrite existing config/config.php (rotates secret_key)\n";
+    echo "  --env-only       Print IFMUP_SECRET_KEY=<64-hex> without writing files\n";
+    echo "  --help, -h       Show this help message\n";
+    exit(0);
+}
+
+if (!in_array($lang, $allowedLangs, true)) {
+    fwrite(STDERR, "Invalid --lang value '{$lang}'. Allowed: " . implode(', ', $allowedLangs) . "\n");
+    exit(1);
+}
+
+$secretKey = bin2hex(random_bytes(32));
+
+if ($envOnly) {
+    echo "IFMUP_SECRET_KEY={$secretKey}\n";
+    exit(0);
+}
+
+function ifmup_cli_should_skip(string $relPath): bool
+{
+    $norm = str_replace('\\', '/', ltrim($relPath, '/\\'));
+    if ($norm === 'config/config.php') {
+        return true;
+    }
+    if (preg_match('#^data/[^/]+\.sqlite#i', $norm)) {
+        return true;
+    }
+    if (strpos($norm, 'uploads/') === 0) {
+        $base = basename($norm);
+        if ($base !== '.htaccess' && $base !== 'index.php') {
+            return true;
+        }
+    }
+    return false;
+}
+
+function ifmup_cli_copy_dir(string $src, string $dst): int
+{
+    $copied = 0;
+    if (!is_dir($dst) && !@mkdir($dst, 0755, true) && !is_dir($dst)) {
+        throw new RuntimeException("Unable to create directory: {$dst}");
+    }
+    $it = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($src, RecursiveDirectoryIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::SELF_FIRST
+    );
+    $srcLen = strlen(rtrim($src, '/\\')) + 1;
+    foreach ($it as $item) {
+        $fullPath = $item->getPathname();
+        $rel = substr($fullPath, $srcLen);
+        if (ifmup_cli_should_skip($rel)) {
+            continue;
+        }
+        $destPath = rtrim($dst, '/\\') . DIRECTORY_SEPARATOR . $rel;
+        if ($item->isDir()) {
+            if (!is_dir($destPath) && !@mkdir($destPath, 0755, true) && !is_dir($destPath)) {
+                throw new RuntimeException("Unable to create directory: {$destPath}");
+            }
+        } elseif ($item->isFile()) {
+            $parent = dirname($destPath);
+            if (!is_dir($parent) && !@mkdir($parent, 0755, true) && !is_dir($parent)) {
+                throw new RuntimeException("Unable to create directory: {$parent}");
+            }
+            if (!@copy($fullPath, $destPath)) {
+                throw new RuntimeException("Unable to copy file to: {$destPath}");
+            }
+            $copied++;
+        }
+    }
+    return $copied;
+}
+
+$destDir = $srcDir;
+if ($target !== null && $target !== '') {
+    $destDir = rtrim($target, '/\\');
+    try {
+        $count = ifmup_cli_copy_dir($srcDir, $destDir);
+        echo "[OK] Copied {$count} files to {$destDir}\n";
+    } catch (Throwable $e) {
+        fwrite(STDERR, "[ERROR] {$e->getMessage()}\n");
+        exit(1);
+    }
+}
+
+foreach ([$destDir . '/config', $destDir . '/uploads', $destDir . '/data'] as $reqDir) {
+    if (!is_dir($reqDir) && !@mkdir($reqDir, 0755, true) && !is_dir($reqDir)) {
+        fwrite(STDERR, "[ERROR] Unable to create directory: {$reqDir}\n");
+        exit(1);
+    }
+}
+
+$configPath = $destDir . '/config/config.php';
+if (is_file($configPath) && !$force) {
+    echo "[SKIP] Existing config preserved at {$configPath} (pass --force to rotate secret_key).\n";
+} else {
+    $cfgContent = <<<PHP
+<?php
+if (!defined('IFMUP_INTERNAL')) {
+    http_response_code(403);
+    exit('Direct access forbidden.');
+}
+
+return [
+    'integration_mode' => 'auto',
+    'secret_key'       => '{$secretKey}',
+    'default_lang'     => '{$lang}',
+];
+
+PHP;
+    if (@file_put_contents($configPath, $cfgContent) === false) {
+        fwrite(STDERR, "[ERROR] Unable to write {$configPath}\n");
+        exit(1);
+    }
+    @chmod($configPath, 0640);
+    echo "[OK] Generated {$configPath} (64-char random hex secret_key, default_lang='{$lang}')\n";
+}
+
+echo "\nNext steps — paste into your PHP page:\n\n";
+echo "<?php\n";
+echo "require_once '{$destDir}/lib/TokenHelper.php';\n";
+echo "\$token = IfmupToken::forUser((string)\$_SESSION['user_id']);\n";
+echo "?>\n";
+echo "<script>\n";
+echo "tinymce.init({\n";
+echo "  selector: '#editor',\n";
+echo "  license_key: 'gpl',\n";
+echo "  cache_suffix: '?v=4.1.0',\n";
+echo "  plugins: 'advlist lists link image media table code ifmup',\n";
+echo "  toolbar: 'undo redo | bold italic | link image media ifmup | code',\n";
+echo "  external_plugins: { ifmup: '/assets/tinymce/plugins/ifmup/plugin.min.js' },\n";
+echo "  ifmup_access_token: <?= json_encode(\$token) ?>,\n";
+echo "  ifmup_lang: '{$lang}'\n";
+echo "});\n";
+echo "</script>\n";

@@ -8,8 +8,11 @@ declare(strict_types=1);
  */
 
 if (!defined('IFMUP_INTERNAL')) {
-    http_response_code(403);
-    exit('Direct access forbidden.');
+    $ifmupScript = isset($_SERVER['SCRIPT_FILENAME']) ? realpath((string)$_SERVER['SCRIPT_FILENAME']) : false;
+    if (PHP_SAPI !== 'cli' && $ifmupScript !== false && $ifmupScript === realpath(__FILE__)) {
+        http_response_code(403);
+        exit('Direct access forbidden.');
+    }
 }
 
 class IfmupToken
@@ -58,6 +61,45 @@ class IfmupToken
         $encodedPayload = self::base64UrlEncode((string)json_encode($payload, JSON_UNESCAPED_SLASHES));
         $signatureBinary = hash_hmac('sha256', $encodedPayload, $secretKey, true);
         return $encodedPayload . '.' . self::base64UrlEncode($signatureBinary);
+    }
+
+    public static function resolveConfiguredSecret(?string $configFile = null): string
+    {
+        $envCandidates = [
+            getenv('IFMUP_SECRET_KEY'),
+            $_ENV['IFMUP_SECRET_KEY'] ?? '',
+            $_SERVER['IFMUP_SECRET_KEY'] ?? '',
+        ];
+        foreach ($envCandidates as $candidate) {
+            if (is_string($candidate) && $candidate !== '' && !self::isPlaceholderSecret($candidate)) {
+                return $candidate;
+            }
+        }
+
+        $target = $configFile ?? (dirname(__DIR__) . '/config/config.php');
+        if (is_file($target)) {
+            if (!defined('IFMUP_INTERNAL')) {
+                define('IFMUP_INTERNAL', true);
+            }
+            $cfg = require $target;
+            if (is_array($cfg)) {
+                $secret = (string)($cfg['secret_key'] ?? '');
+                if (!self::isPlaceholderSecret($secret)) {
+                    return $secret;
+                }
+            }
+        }
+
+        throw new RuntimeException(
+            "iFmup is not configured yet. Run 'vendor/bin/ifmup-init' or 'npx tinymce-ifmup init', "
+            . 'or set the IFMUP_SECRET_KEY environment variable (minimum 32 chars).'
+        );
+    }
+
+    public static function forUser(string $userContext, int $ttlSeconds = 28800, ?string $configFile = null): string
+    {
+        $secret = self::resolveConfiguredSecret($configFile);
+        return self::generate($userContext, $secret, $ttlSeconds);
     }
 
     public static function resolveActiveSecret(string $mode, string $configuredSecret): ?string

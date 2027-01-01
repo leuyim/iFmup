@@ -1,9 +1,13 @@
 {
   "name": "tinymce-ifmup",
-  "version": "4.0.3",
+  "version": "4.1.0",
   "description": "Free, self-hosted, OWASP Top 10 hardened file manager & resumable chunked media uploader for TinyMCE 7+ / HugeMCE (open-source alternative to Tiny Drive, MoxieManager & Responsive Filemanager).",
   "main": "ifmup/plugin.min.js",
+  "bin": {
+    "tinymce-ifmup": "bin/cli.js"
+  },
   "files": [
+    "bin/",
     "ifmup/",
     "examples/",
     "README.md",

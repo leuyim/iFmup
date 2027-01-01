@@ -2,25 +2,17 @@
 declare(strict_types=1);
 
 /**
- * iFmup v4.0.3 — Standalone TinyMCE 7+ Integration Example
+ * iFmup v4.1.0 — Standalone TinyMCE 7+ Integration Example
  * Author: Dim Works (https://www.dimworks.org)
  *
- * Usage:
- * 1. Copy `ifmup/config/config.example.php` to `ifmup/config/config.php`
- * 2. Set a strong 64-char hex `secret_key` (e.g. output of `bin2hex(random_bytes(32))`)
- * 3. Authenticate the user in your own app, then pass `$userId` to `IfmupToken::generate()`
+ * 1-command setup (generates config/config.php with a 64-char random secret_key):
+ *   Composer: php vendor/bin/ifmup-init --target=public/assets/tinymce/plugins/ifmup
+ *   npm:      npx tinymce-ifmup init public/assets/tinymce/plugins/ifmup
+ *
+ * Or set IFMUP_SECRET_KEY in your environment (minimum 32 chars).
  */
 
-define('IFMUP_INTERNAL', true);
-require_once __DIR__ . '/../ifmup/lib/Security.php';
 require_once __DIR__ . '/../ifmup/lib/TokenHelper.php';
-
-$configFile = __DIR__ . '/../ifmup/config/config.php';
-$config = is_file($configFile)
-    ? require $configFile
-    : require __DIR__ . '/../ifmup/config/config.example.php';
-
-$secretKey = (string)(getenv('IFMUP_SECRET_KEY') ?: ($config['secret_key'] ?? ''));
 
 // In production, always replace this with your authenticated user's ID or slug:
 $authenticatedUserSlug = 'demo_user';
@@ -28,7 +20,7 @@ $authenticatedUserSlug = 'demo_user';
 $accessToken = '';
 $configError = '';
 try {
-    $accessToken = IfmupToken::generate($authenticatedUserSlug, $secretKey, 28800);
+    $accessToken = IfmupToken::forUser($authenticatedUserSlug);
 } catch (Throwable $e) {
     $configError = $e->getMessage();
 }
@@ -59,7 +51,7 @@ try {
             selector: '#editor',
             height: 480,
             license_key: 'gpl',
-            cache_suffix: '?v=4.0.3',
+            cache_suffix: '?v=4.1.0',
             plugins: 'advlist autolink lists link image media table code fullscreen wordcount ifmup',
             toolbar: 'undo redo | styles | bold italic | alignleft aligncenter alignright | bullist numlist | link image media ifmup | code fullscreen',
             external_plugins: {

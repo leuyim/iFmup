@@ -33,7 +33,9 @@ jobs:
           composer validate --no-check-all --strict
 
       - name: PHP syntax lint
-        run: find ifmup examples tests -name "*.php" -print0 | xargs -0 -n1 php -l
+        run: |
+          find ifmup examples tests -name "*.php" -print0 | xargs -0 -n1 php -l
+          php -l bin/ifmup-init
 
       - name: Run automated security & smoke test suite
         run: php tests/security_and_smoke_test.php
@@ -58,6 +60,7 @@ jobs:
         run: |
           node --check ifmup/plugin.js
           node --check ifmup/plugin.min.js
+          node --check bin/cli.js
           node --check tests/tinymce7_plugin_test.js
 
       - name: Run TinyMCE 7 strict option registration tests

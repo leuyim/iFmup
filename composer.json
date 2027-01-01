@@ -38,6 +38,9 @@
             "ifmup/lib/"
         ]
     },
+    "bin": [
+        "bin/ifmup-init"
+    ],
     "scripts": {
         "test": "php tests/security_and_smoke_test.php"
     }

@@ -123,8 +123,8 @@ const expectedRegisteredOptions = [
     const infoIfmup = plugins.ifmup(mock.editor, '/plugins/ifmup');
     const infoIBrowser = plugins.ibrowser(mock.editor, '/plugins/ibrowser');
 
-    assert.strictEqual(infoIfmup.getInfo().version, '4.0.3', 'ifmup version should be 4.0.3');
-    assert.strictEqual(infoIBrowser.getInfo().version, '4.0.3', 'ibrowser version should be 4.0.3');
+    assert.strictEqual(infoIfmup.getInfo().version, '4.1.0', 'ifmup version should be 4.1.0');
+    assert.strictEqual(infoIBrowser.getInfo().version, '4.1.0', 'ibrowser version should be 4.1.0');
 
     for (const key of expectedRegisteredOptions) {
         assert.strictEqual(mock.editor.options.isRegistered(key), true, `Option ${key} must be registered`);
@@ -181,3 +181,45 @@ const expectedRegisteredOptions = [
 }
 
 console.log('[PASS] All TinyMCE 7 strict option registration tests passed.');
+
+// Test 4: CLI (bin/cli.js) init, idempotency, --force rotation, and keygen.
+{
+    const { execFileSync } = require('child_process');
+    const os = require('os');
+    const cliPath = path.join(__dirname, '..', 'bin', 'cli.js');
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ifmup-cli-test-'));
+    try {
+        const dest = path.join(tmpDir, 'web', 'ifmup');
+        execFileSync(process.execPath, [cliPath, 'init', dest, '--lang=es'], { encoding: 'utf8' });
+
+        const cfgPath = path.join(dest, 'config', 'config.php');
+        assert.strictEqual(fs.existsSync(cfgPath), true, 'config.php must be created by CLI init');
+        assert.strictEqual(fs.existsSync(path.join(dest, 'plugin.min.js')), true, 'plugin.min.js must be copied');
+        assert.strictEqual(fs.existsSync(path.join(dest, 'ibrowser.php')), true, 'ibrowser.php must be copied');
+
+        const cfg1 = fs.readFileSync(cfgPath, 'utf8');
+        const m1 = cfg1.match(/'secret_key'\s*=>\s*'([a-f0-9]{64})'/);
+        assert.ok(m1, 'config.php must contain a 64-char hex secret_key');
+        assert.ok(cfg1.includes("'default_lang'     => 'es'"), 'config.php must set default_lang to es');
+
+        // Re-run without --force must preserve secret_key
+        execFileSync(process.execPath, [cliPath, 'init', dest], { encoding: 'utf8' });
+        const cfg2 = fs.readFileSync(cfgPath, 'utf8');
+        const m2 = cfg2.match(/'secret_key'\s*=>\s*'([a-f0-9]{64})'/);
+        assert.strictEqual(m2 && m2[1], m1[1], 'CLI init without --force must preserve existing secret_key');
+
+        // Re-run with --force must rotate secret_key
+        execFileSync(process.execPath, [cliPath, 'init', dest, '--force'], { encoding: 'utf8' });
+        const cfg3 = fs.readFileSync(cfgPath, 'utf8');
+        const m3 = cfg3.match(/'secret_key'\s*=>\s*'([a-f0-9]{64})'/);
+        assert.ok(m3 && m3[1] !== m1[1], 'CLI init with --force must rotate secret_key');
+
+        // keygen command format
+        const kg = execFileSync(process.execPath, [cliPath, 'keygen'], { encoding: 'utf8' }).trim();
+        assert.match(kg, /^IFMUP_SECRET_KEY=[a-f0-9]{64}$/, 'keygen must print IFMUP_SECRET_KEY=<64-hex>');
+
+        console.log('[PASS] All bin/cli.js end-to-end tests passed.');
+    } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+}

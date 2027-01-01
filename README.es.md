@@ -11,7 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="Licencia MIT"></a>
 </p>
 
-# iFmup v4.0.3 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
+# iFmup v4.1.0 — Gestor de Archivos y Carga Multimedia para TinyMCE 7+
 
 *[English documentation](README.md) · Documentación en Español*
 
@@ -46,28 +46,35 @@ Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versi�
 
 ---
 
-## Instalación rápida (Modo Standalone)
+## Instalación rápida en 1 comando (Modo Standalone)
 
-### Opción A — Vía Composer
+Copia `ifmup/` a tu carpeta pública y genera `config/config.php` automáticamente con una `secret_key` aleatoria de 64 caracteres (sin sobrescribir si ya existe):
+
 ```bash
+# Vía Composer
 composer require leuyim/ifmup
+php vendor/bin/ifmup-init --target=public/assets/tinymce/plugins/ifmup --lang=es
+
+# O vía npm
+npm install tinymce-ifmup
+npx tinymce-ifmup init public/assets/tinymce/plugins/ifmup --lang=es
 ```
 
-### Opción B — Vía npm (Frontend / Asset Pipelines)
-```bash
-npm install tinymce-ifmup
+Luego genera el token en **2 líneas de PHP** (lee `IFMUP_SECRET_KEY` o `config/config.php` automáticamente):
+
+```php
+<?php
+require_once __DIR__ . '/public/assets/tinymce/plugins/ifmup/lib/TokenHelper.php';
+$token = IfmupToken::forUser((string)$_SESSION['user_id']);
+?>
 ```
-Copia o expón `node_modules/tinymce-ifmup/ifmup/` dentro de la raíz web de tu servidor PHP (por ejemplo `public/assets/tinymce/plugins/ifmup/`) para que `ibrowser.php` se ejecute junto a `plugin.min.js`.
+
+*(¿Prefieres solo variables de entorno? Ejecuta `php vendor/bin/ifmup-init --env-only` o `npx tinymce-ifmup keygen`.)*
 
 ### Opción C — Descarga directa
 Descarga el ZIP de la última versión desde [Releases](https://github.com/leuyim/iFmup/releases/latest) y extrae la carpeta `ifmup/` dentro de `tinymce/plugins/`.
 
-1. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:
-   ```bash
-   php -r 'echo bin2hex(random_bytes(32)) . PHP_EOL;'
-   ```
-2. Genera el token en tu backend con `IfmupToken::generate($usuario, $secretKey)` y cárgalo en `tinymce.init(...)` (consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php)).
-3. Si tu servidor entrega archivos `.js` con `Cache-Control: immutable`, agrega o actualiza `cache_suffix: '?v=4.0.3'` en `tinymce.init(...)` al actualizar el plugin para invalidar la caché del navegador.
+Consulta el ejemplo completo en [`examples/standalone_demo.php`](examples/standalone_demo.php). Si tu servidor entrega `.js` con `Cache-Control: immutable`, actualiza `cache_suffix: '?v=4.1.0'` en `tinymce.init(...)`.
 
 ---
 

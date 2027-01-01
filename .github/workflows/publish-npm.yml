@@ -28,6 +28,7 @@ jobs:
           node -e 'JSON.parse(require("fs").readFileSync("package.json", "utf8"))'
           diff -u ifmup/plugin.js ifmup/plugin.min.js
           node --check ifmup/plugin.js
+          node --check bin/cli.js
           node tests/tinymce7_plugin_test.js
           npm pack --dry-run
 

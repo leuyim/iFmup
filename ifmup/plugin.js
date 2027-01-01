@@ -289,7 +289,7 @@
                         author: 'Dim Works',
                         authorurl: 'https://www.dimworks.org',
                         infourl: 'https://github.com/leuyim/iFmup',
-                        version: '4.0.3'
+                        version: '4.1.0'
                     };
                 }
             };
