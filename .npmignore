@@ -1,0 +1,8 @@
+ifmup/config/config.php
+ifmup/data/*.sqlite*
+ifmup/uploads/*
+!ifmup/uploads/.htaccess
+!ifmup/uploads/index.php
+tests/
+docs/
+.github/

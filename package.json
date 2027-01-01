@@ -1,0 +1,46 @@
+{
+  "name": "tinymce-ifmup",
+  "version": "4.0.3",
+  "description": "Free, self-hosted, OWASP Top 10 hardened file manager & resumable chunked media uploader for TinyMCE 7+ / HugeMCE (open-source alternative to Tiny Drive, MoxieManager & Responsive Filemanager).",
+  "main": "ifmup/plugin.min.js",
+  "files": [
+    "ifmup/",
+    "examples/",
+    "README.md",
+    "README.es.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "keywords": [
+    "tinymce",
+    "tinymce-plugin",
+    "tinymce7",
+    "hugemce",
+    "file-manager",
+    "media-uploader",
+    "chunked-upload",
+    "tiny-drive-alternative",
+    "moxiemanager-alternative",
+    "responsive-filemanager",
+    "wysiwyg",
+    "php",
+    "self-hosted",
+    "owasp"
+  ],
+  "license": "MIT",
+  "homepage": "https://leuyim.github.io/iFmup/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leuyim/iFmup.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leuyim/iFmup/issues"
+  },
+  "author": {
+    "name": "Dim Works",
+    "url": "https://www.dimworks.org"
+  },
+  "scripts": {
+    "test": "node tests/tinymce7_plugin_test.js"
+  }
+}

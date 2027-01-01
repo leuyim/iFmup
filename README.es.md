@@ -2,6 +2,7 @@
   <a href="https://github.com/leuyim/iFmup/actions/workflows/test.yml"><img src="https://github.com/leuyim/iFmup/actions/workflows/test.yml/badge.svg" alt="CI Tests"></a>
   <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/v/leuyim/ifmup?color=f28d1a&logo=packagist&logoColor=white" alt="Packagist Version"></a>
   <a href="https://packagist.org/packages/leuyim/ifmup"><img src="https://img.shields.io/packagist/dt/leuyim/ifmup?color=0ea5e9" alt="Packagist Downloads"></a>
+  <a href="https://www.npmjs.com/package/tinymce-ifmup"><img src="https://img.shields.io/npm/v/tinymce-ifmup?color=cb3837&logo=npm&logoColor=white" alt="npm Version"></a>
   <a href="https://github.com/leuyim/iFmup/releases/latest"><img src="https://img.shields.io/github/v/release/leuyim/iFmup?color=0ea5e9" alt="Último Release"></a>
   <img src="https://img.shields.io/badge/PHP-7.4%20--%208.4-777BB4?logo=php&logoColor=white" alt="PHP 7.4 - 8.4">
   <img src="https://img.shields.io/badge/TinyMCE-7%2B-2276D2" alt="TinyMCE 7+">
@@ -14,7 +15,7 @@
 
 *[English documentation](README.md) · Documentación en Español*
 
-**iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **[Dim Works](https://www.dimworks.org)** ([www.dimworks.org](https://www.dimworks.org)).
+**iFmup** (File Manager & Upload) es un gestor de archivos y cargador multimedia por fragmentos ligero y endurecido en seguridad para **TinyMCE 7+**, desarrollado por **[Dim Works](https://www.dimworks.org)** ([www.dimworks.org](https://www.dimworks.org)). Es una **alternativa gratuita, MIT y self-hosted a Tiny Drive y MoxieManager**, y un **reemplazo moderno (TinyMCE 7+ / HugeMCE y PHP 8.4) de Responsive Filemanager**.
 
 Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versión **v4.0.0** se desacopla completamente para que cualquier proyecto PHP con TinyMCE 7+ pueda usarlo de forma independiente (**Standalone**), incorporando además un **adaptador inteligente** que detecta automáticamente si está corriendo dentro de Dim Works Kernel.
 
@@ -52,7 +53,13 @@ Originalmente creado dentro de **Dim Works Kernel (DWK)**, a partir de la versi�
 composer require leuyim/ifmup
 ```
 
-### Opción B — Descarga directa
+### Opción B — Vía npm (Frontend / Asset Pipelines)
+```bash
+npm install tinymce-ifmup
+```
+Copia o expón `node_modules/tinymce-ifmup/ifmup/` dentro de la raíz web de tu servidor PHP (por ejemplo `public/assets/tinymce/plugins/ifmup/`) para que `ibrowser.php` se ejecute junto a `plugin.min.js`.
+
+### Opción C — Descarga directa
 Descarga el ZIP de la última versión desde [Releases](https://github.com/leuyim/iFmup/releases/latest) y extrae la carpeta `ifmup/` dentro de `tinymce/plugins/`.
 
 1. Copia `ifmup/config/config.example.php` a `ifmup/config/config.php` y genera una `secret_key` aleatoria de al menos 32 caracteres:

@@ -1,6 +1,6 @@
 # iFmup
 
-> Security-hardened file manager and resumable chunked media uploader for TinyMCE 7+ (PHP 7.4–8.4, 6 languages, OWASP Top 10 hardened, MIT License), built by [Dim Works](https://www.dimworks.org).
+> Security-hardened file manager and resumable chunked media uploader for TinyMCE 7+ and HugeMCE (PHP 7.4–8.4, 6 languages, OWASP Top 10 hardened, MIT License). Free, self-hosted open-source alternative to Tiny Drive, MoxieManager, and Responsive Filemanager, built by [Dim Works](https://www.dimworks.org).
 
 ## Key Features
 - **Smart Environment Adapter (`auto` | `standalone` | `dwk`):** Works standalone with any PHP 7.4–8.4 app or auto-detects Dim Works Kernel (DWK).
@@ -11,11 +11,13 @@
 
 ## Install
 - Composer / Packagist: `composer require leuyim/ifmup`
+- npm: `npm install tinymce-ifmup` (expose `node_modules/tinymce-ifmup/ifmup/` in your PHP web root so `ibrowser.php` runs alongside `plugin.min.js`)
 - License: MIT
 
 ## Links
 - [GitHub Repository](https://github.com/leuyim/iFmup)
 - [Packagist (`leuyim/ifmup`)](https://packagist.org/packages/leuyim/ifmup)
+- [npm (`tinymce-ifmup`)](https://www.npmjs.com/package/tinymce-ifmup)
 - [Latest Release (v4.0.3)](https://github.com/leuyim/iFmup/releases/latest)
 - [Project Landing Page](https://leuyim.github.io/iFmup/)
 - [Dim Works Open Source Hub](https://leuyim.github.io/)
